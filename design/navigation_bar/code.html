@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navigation Bar — CampusConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6D5EF8',
+        'primary-hover': '#5543DF',
+        'primary-container': '#F3EEFF',
+        'on-primary-container': '#2600A1',
+        'on-primary': '#FFFFFF',
+        'background': '#F8FAFC',
+        'on-background': '#111827',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'text-primary': '#111827',
+        'text-secondary': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#10B981',
+        'on-success': '#054232',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'danger': '#F97360',
+        'on-danger': '#651717',
+        'danger-container': '#FFF1EE',
+        'on-danger-container': '#9A2B1D',
+        'disabled-bg': '#E2E8F0',
+        'disabled-text': '#475569',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '8px',
+        'gutter-sm': '16px',
+        'gutter-md': '24px',
+        'gutter-lg': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <header class="w-full bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-sm sm:px-gutter-md lg:px-gutter-lg py-3 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-gutter-xs sm:gap-gutter-sm">
+      <!-- Left: Brand Logo -->
+      <a href="#" class="inline-flex items-center gap-gutter-xs shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+        </span>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-text-primary tracking-tight">CampusConnect</span>
+      </a>
+
+      <!-- Middle: Primary Navigation Links -->
+      <nav aria-label="Primary Navigation" class="order-3 md:order-2 w-full md:w-auto flex items-center gap-gutter-md border-t border-outline-variant md:border-t-0 pt-2.5 md:pt-0">
+        <a href="#" class="font-label text-label-lg text-primary border-b-2 border-primary pb-1 md:py-5 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Explore Events</span>
+        </a>
+        <a href="#" class="font-label text-label-lg text-text-secondary hover:text-text-primary pb-1 md:py-5 border-b-2 border-transparent transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">My Registrations</span>
+        </a>
+      </nav>
+
+      <!-- Right: User Avatar & Student Email Pill -->
+      <div class="order-2 md:order-3 flex items-center gap-gutter-xs">
+        <!-- COMPONENT: chip-with-icon -->
+        <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs rounded-full border border-outline-variant bg-surface-subtle text-text-primary px-3 py-1.5 font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">account_circle</span>
+          <span data-design-text-token="label-md">student1@campus.edu</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+
+</body></html>
